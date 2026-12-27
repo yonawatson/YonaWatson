@@ -533,7 +533,8 @@ class Site:
 
         # ---- About and Writing: each is a list of pieces, and each piece gets its own page
         self.pieces("writing", "Writing", writing, c.get("writing_intro"), f"Personal essays by {c['name']}.")
-        self.pieces("notes", "Notes", notes, c.get("notes_intro"), f"Creative writing by {c['name']}.")
+        self.pieces("notes", "Notes", notes, c.get("notes_intro"), f"Creative writing by {c['name']}.",
+                    after='<p class="add-note"><a href="/notes/new/">Add a note</a></p>')
         self.composer(writing, notes)
 
         # ---- Photography
@@ -606,11 +607,11 @@ class Site:
             return f"{d:%B} {d.day}, {d.year}"
         return esc(str(d)) if d else ""
 
-    def pieces(self, key, label, items, intro, description):
+    def pieces(self, key, label, items, intro, description, after=""):
         c = self.cfg
         intro = f'<p class="intro">{esc(intro)}</p>' if intro else ""
         self.write(f"/{key}/", title=f"{label} | {c['name']}", active=key, description=description,
-                   body=f'<main class="page narrow"><h2>{label}</h2>' + intro + self.writing_list(items, key) + "</main>")
+                   body=f'<main class="page narrow"><h2>{label}</h2>' + intro + self.writing_list(items, key) + after + "</main>")
         for w in items:
             path = f"/{key}/{w['slug']}/"
             draft = '<p class="draft">Draft: only visible in the local preview.</p>' if w.get("draft") else ""
@@ -626,14 +627,14 @@ class Site:
                                "author": {"@type": "Person", "name": c["name"], "url": self.url + "/"}})
 
     def composer(self, writing, notes):
-        """/writing/new/: write a piece in the browser, then commit it to GitHub (see src/compose.js).
+        """/notes/new/: write a piece in the browser, then commit it to GitHub (see src/compose.js).
         Not linked anywhere and kept out of search; only someone signed in to GitHub with access can commit."""
         c = self.cfg
         existing = [{"section": k, "title": w["title"], "path": f"content/{k}/{w['slug']}.md"}
                     for k, items in (("writing", writing), ("notes", notes)) for w in items]
         cfg = {"repo": c.get("repo", ""), "branch": c.get("branch", "main"), "existing": existing}
-        self.write("/writing/new/", title=f"New piece | {c['name']}", description="Write a new piece.",
-                   active="writing", listed=False, extra_head='<meta name="robots" content="noindex">',
+        self.write("/notes/new/", title=f"New piece | {c['name']}", description="Write a new piece.",
+                   active="notes", listed=False, extra_head='<meta name="robots" content="noindex">',
                    body=((SRC / "compose.html").read_text(encoding="utf-8")
                          + '<script type="application/json" id="compose-cfg">'
                          + json.dumps(cfg).replace("</", "<\\/") + "</script>"
@@ -758,7 +759,7 @@ class Site:
     def extras(self):
         out, c = self.out, self.cfg
         # Addresses from the first version of the site keep working.
-        for old, new in [("about.html", "/writing/why-i-made-this/"), ("about/index.html", "/writing/why-i-made-this/"), ("projects.html", "/#projects"), ("art.html", "/art/")]:
+        for old, new in [("about.html", "/writing/why-i-made-this/"), ("about/index.html", "/writing/why-i-made-this/"), ("writing/new/index.html", "/notes/new/"), ("projects.html", "/#projects"), ("art.html", "/art/")]:
             (out / old).parent.mkdir(parents=True, exist_ok=True)
             (out / old).write_text(self.redirect(new), encoding="utf-8")
         (out / "404.html").write_text(

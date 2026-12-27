@@ -1,4 +1,4 @@
-// /writing/new/: turns the form into a markdown file and opens GitHub's editor with it, ready to commit.
+// /notes/new/: turns the form into a markdown file and opens GitHub's editor with it, ready to commit.
 (() => {
   const cfg = JSON.parse(document.getElementById('compose-cfg').textContent);
   const form = document.getElementById('compose'), status = document.getElementById('status');
@@ -25,7 +25,7 @@
     const section = f('section').value, title = f('title').value.trim();
     let slug = slugify(title), n = 2;
     const taken = new Set(cfg.existing.map(x => x.path));
-    taken.add('content/writing/new.md');  // /writing/new/ is this page
+    taken.add('content/notes/new.md').add('content/writing/new.md');  // /notes/new/ is this page; /writing/new/ points to it
     while (taken.has(`content/${section}/${slug}.md`)) slug = `${slugify(title)}-${n++}`;
     const q = s => JSON.stringify(s.replace(/\s+/g, ' ').trim());  // a JSON string is valid YAML
     const text = '---\n' + `title: ${q(title)}\n`

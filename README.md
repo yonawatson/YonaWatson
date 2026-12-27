@@ -24,8 +24,8 @@ Everything you'd normally change is in `content/`:
 - **New project:** copy `content/projects/_template.md`, give it a photo (`image:`), a short
   `summary:` for the card, and write the longer story below the `---`. Add `gallery:` photos at the end, or put photos between sections with
   `[[photo: File.jpg | caption]]` or `[[pair: A.jpg | caption || B.jpg | caption]]`. `featured: true` puts it under "Selected work" on the homepage.
-- **Writing from the website:** go to yonawatson.com/writing/new/ (it isn't linked anywhere and search
-  engines are told to skip it). Pick Notes or Writing, write, and press Save to GitHub: GitHub opens with
+- **Writing from the website:** go to yonawatson.com/notes/new/ (the Notes page links to it as "Add a note";
+  search engines are told to skip it). Pick Notes or Writing, write, and press Save to GitHub: GitHub opens with
   the file filled in, you press Commit changes, and `.github/workflows/build.yml` rebuilds the site within a
   couple of minutes. The same page links to GitHub's editor for anything already up. Only people with
   write access to the repo can commit. Text only: add photos from your computer, so they get cleaned first.
