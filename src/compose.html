@@ -1,0 +1,21 @@
+<main class="page narrow compose">
+<p class="crumb"><a href="/writing/">Writing</a></p>
+<h2>New piece</h2>
+<p class="intro">Write here, then press Save to GitHub. GitHub opens with the piece ready to commit; press
+Commit changes there and the site updates itself a minute or two later. Only you can commit, so anyone else
+who finds this page can't post anything. What you type stays in this browser until you save it, so unfinished pieces never leave your laptop. Once saved, the text is in your public GitHub repo, like everything else on the site.</p>
+<form id="compose" autocomplete="off">
+  <fieldset class="where"><legend>Section</legend>
+    <label><input type="radio" name="section" value="notes" checked> Notes</label>
+    <label><input type="radio" name="section" value="writing"> Writing</label>
+  </fieldset>
+  <label>Title <input name="title" required></label>
+  <label>Date <input name="date" type="date"></label>
+  <label>Summary <span class="hint">one or two sentences for the list</span><textarea name="summary" rows="2"></textarea></label>
+  <label>Text <span class="hint">leave a blank line between paragraphs; *italics*, **bold**</span>
+    <textarea name="body" rows="18" required></textarea></label>
+  <p class="actions"><button type="submit">Save to GitHub</button> <button type="button" id="clear">Start over</button></p>
+  <p class="status" id="status" role="status"></p>
+</form>
+<details class="existing"><summary>Edit something already up</summary><ul id="existing"></ul></details>
+</main>

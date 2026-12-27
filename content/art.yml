@@ -1,0 +1,12 @@
+# Art gallery. Put the image in content/images, then add an entry here. Newest first.
+# Only "image" and "title" are required.
+- image: AligatorPainting.jpeg
+  title: Alligator Lizard
+  year: 2026
+- image: AirbaloonDrawing.jpeg
+  title: All Seeing
+  year: 2026
+# - image: MyNewPiece.jpg
+#   title: Name of the piece
+#   year: 2027
+#   note: ink on paper

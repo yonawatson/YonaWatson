@@ -1,0 +1,55 @@
+# Photography. The folder content/images/photography/ decides what is on the page:
+#   - drop a photo in (JPEG, PNG or iPhone HEIC) and it shows up; take it out and it's gone.
+#   - this file is optional: list a photo here to set its place in the order and give it a caption.
+#     Photos not listed here go at the end, sorted by file name.
+# Photos show without captions. Optional: alt (a description for screen readers), and caption / place / when
+# if you ever want a line under a photo.
+# The page flows in columns, so the order reads down the first column, then the next.
+- image: photography/photo-11894.jpg
+  alt: Sunset over calm water, with pink clouds above distant hills
+- image: photography/8F8D351E-DEB3-4015-91FC-4417EA258BF0.jpg
+  alt: Two people in silhouette under green and pink northern lights
+- image: photography/photo-24311.jpg
+  alt: An owl butterfly resting on a vine in the rainforest
+- image: photography/IMG_0379.jpeg
+  alt: A pine-covered shoreline reflected in a still lake
+- image: photography/IMG_6845.jpeg
+  alt: A lone figure standing on a rock in the fog
+- image: photography/photo-21956.jpg
+  alt: A frozen, snow-covered lake at dusk with an orange band of light on the horizon
+- image: photography/IMG_2063.jpeg
+  alt: A campfire glowing on a dark hillside at twilight
+- image: photography/photo-24296.jpg
+  alt: A red ginger flower among dark green leaves at night
+- image: photography/IMG_2087.jpeg
+  alt: Looking straight up the trunk of a giant tree into the canopy
+- image: photography/IMG_2695.jpeg
+  alt: Someone sitting on a rock by the water, watching the sunset
+- image: photography/photo-24100.jpg
+  alt: A leaning palm tree over a dark sand beach and rough surf
+- image: photography/IMG_0403.jpeg
+  alt: A person sitting cross-legged by a small fire at night
+- image: photography/photo-14186.jpg
+  alt: Looking up through tall pines against a blue sky
+- image: photography/IMG_2794.jpeg
+  alt: Dark rocks and waves along a sunny coastline
+- image: photography/IMG_2256.jpeg
+  alt: Swirling trails of light against an orange glow
+- image: photography/photo-21648.jpg
+  alt: Small stone ruins on a grassy rise under palm trees
+- image: photography/IMG_2918.jpeg
+  alt: Tall, straight trees in a dense forest
+- image: photography/IMG_0914.jpeg
+  alt: A bonfire throwing sparks and smoke into the night
+- image: photography/IMG_6292.jpeg
+  alt: A rushing jungle river framed by trees and plants
+- image: photography/IMG_6803.jpeg
+  alt: Yona Watson climbing a rocky slope with a rope
+- image: photography/photo-10764.jpg
+  alt: A snowy shoreline path in winter sun
+- image: photography/IMG_3321.jpeg
+  alt: Yona Watson crossing a plank bridge over a creek
+- image: photography/IMG_3332.jpeg
+  alt: Yona Watson leaning back against a mossy log in the woods
+- image: photography/IMG_4706.jpeg
+  alt: A shaggy dog curled up on a bed

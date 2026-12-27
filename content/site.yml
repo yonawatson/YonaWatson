@@ -1,0 +1,63 @@
+# Site-wide settings. Edit freely, then run: python3 build.py
+name: Yona Watson
+first_name: Yona
+last_name: Watson
+url: https://yonawatson.com
+job_title: Computer Engineering Student
+school: Queen's University
+school_url: https://www.queensu.ca
+
+# Where the site's files live on GitHub. The /writing/new/ page saves new pieces here.
+repo: yonawatson/YonaWatson
+branch: main
+
+# What Google and link previews show for the homepage. Keep the description around 150 characters.
+title: Yona Watson | Computer Engineering at Queen's, hardware, drones and art
+description: >-
+  Yona Watson is a computer engineering student at Queen's University who
+  builds PCBs, drones and embedded systems, and paints canvases and Ottawa homes.
+
+# The round photo on the homepage (from content/images).
+photo: PictureOfMyself.jpeg
+photo_alt: Yona Watson standing beside a graffiti mural by the river
+photo_center: [0.55, 0.42]   # which part of the photo the circle centres on (x, y from 0 to 1)
+
+# Easter egg: click the portrait and it turns, through the kaleidoscope, into the next of these photos
+# (then back to the first one). center = where the circle centres (x, y from 0 to 1), zoom = how far in
+# to crop (1 = the whole photo). The kaleidoscope cuts its pieces from the most detailed part of each.
+portrait_more:
+  - image: photography/IMG_3321.jpeg
+    center: [0.47, 0.41]
+    zoom: 1.6
+    alt: Yona Watson crossing a plank bridge over a creek in the woods
+  - image: photography/IMG_3332.jpeg
+    center: [0.48, 0.55]
+    zoom: 1.45
+    alt: Yona Watson leaning back against a mossy log in the forest
+  - image: photography/IMG_6803.jpeg
+    center: [0.6, 0.4]
+    zoom: 1.2
+    alt: Yona Watson climbing a rock face with a rope
+
+# Short lines under the page titles.
+projects_intro: Things I've built, fixed, run and am still figuring out. Each one has a longer write-up.
+practices_intro: The crafts and habits I keep coming back to. This page grows whenever I pick something new up.
+
+# Topics for Google's Person profile.
+knows_about: [Computer engineering, PCB design, KiCad, Embedded systems, Automated test equipment, Machine vision, Drones, Painting]
+
+# Links in the footer and in the Person profile for Google.
+links:
+  - label: GitHub
+    url: https://github.com/yonawatson
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/yona-watson
+  # - label: Email
+  #   url: mailto:you@example.com
+
+# Short lines under the page headings. Delete any you don't want.
+writing_intro: Things I've written about who I am and why I do what I do.
+notes_intro: Creative writing.
+photography_intro: Places and things I stopped for.
+# The lines around the portrait take their colours from the first two art pieces.
+# To pick them yourself instead: ring_colors: ["#4e7279", "#d5500d", "#851411"]

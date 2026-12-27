@@ -1,0 +1,8 @@
+_preview/
+__pycache__/
+.DS_Store
+content/images/_heic-originals/
+*.heic
+*.HEIC
+*.heif
+*.HEIF

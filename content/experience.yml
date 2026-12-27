@@ -1,0 +1,57 @@
+# Work experience, newest first. Only "role", "org" and "when" are required.
+# Keep points short; "link" can point to a project page for the longer story.
+- role: Student Test Engineer (intern)
+  org: DA-Integrated
+  place: Ottawa, ON
+  when: May – Sep 2026
+  points:
+    - Test programs for a Cohu DXV tester in Unison, including rad-hard logic
+    - Impedance-controlled loadboard in KiCad, schematic to layout
+    - Soldering training board for students, and a Python lead-generation scraper
+  link: /#da-integrated-ate
+
+- role: Support Staff, Security
+  org: Trinity Social
+  place: Kingston, ON
+  when: Jan – Apr 2026
+  points:
+    - Guest lines and venue safety on busy nights
+
+- role: Founder
+  org: Top Grade Painters
+  place: Ottawa, ON
+  when: Jan 2025 – now
+  points:
+    - A crew of four painters and 60+ jobs
+    - Quoting, payroll, insurance and the website
+  link: /#top-grade-painters
+
+- role: Tree Planter
+  org: Summit Reforestation
+  place: Smithers, BC
+  when: Summers 2023 and 2024
+  points:
+    - 250,000+ trees; top rookie in 2023, 9th of 400+ planters in 2024
+
+- role: Stone Mason Apprentice
+  org: Carpathian Masonry
+  place: Ottawa, ON
+  when: Summer 2022
+  points:
+    - Shaped stone with power tools and hand chisels; wall building and brick repair
+
+- role: Product Development
+  org: Dunrobin Distilleries
+  place: Dunrobin, ON
+  when: Summers 2020 and 2021
+  points:
+    - Flavour blends, bitters and botanical extracts for new products
+    - Scaled up hand sanitizer production during the first months of COVID
+    - Served at investor and guest events
+
+# Add dates, places and a line or two to the two below.
+- role: Christmas Light Installer
+
+- role: Desktop Computer Flipping
+  points:
+    - Bought, refurbished and resold desktop computers
