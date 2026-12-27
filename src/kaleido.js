@@ -6,9 +6,10 @@
 // of me (site.yml, portrait_more), and unfolds again. Each photo's kaleidoscope is cut from its own
 // most detailed patch ("spot", worked out by build.py).
 //
-// Inlined into the home page by build.py. The opening only plays when <html> has the "kal" class,
-// which the head script sets (not for reduced motion, and not when you've come from another page
-// of the site). The click works either way; with reduced motion it simply swaps the photo.
+// Inlined into the home page by build.py. The opening plays whenever <html> has the "kal" class,
+// which the head script sets on every visit (not for reduced motion), and again when the browser
+// brings the page back from its cache on Back. The click works either way; with reduced motion it
+// simply swaps the photo.
 (() => {
   const H = document.documentElement;
   const wrap = document.querySelector(".portrait-wrap");
@@ -107,21 +108,28 @@ void main() {
   const fadeOut = () => { c.classList.add("gone"); };
 
   // ---- the opening
-  if (H.classList.contains("kal")) {
+  const opening = () => {
     const safety = setTimeout(reveal, 2500);   // whatever happens, the photo shows
     const start = () => {
       if (!H.classList.contains("kal")) return; // too slow: the photo is already showing
       clearTimeout(safety);
       if (!setup()) return reveal();
+      busy = true;
       load(0, img);
-      gl.uniform2fv(U.c0, photos[0].spot);
+      gl.uniform2fv(U.c0, photos[current].spot);
       play(3600, (t) => ({ k: 1 - ease(t), ph: 2.6 * (1 - Math.pow(1 - t, 3)) })).then(() => {
         reveal();                                 // the real photo is now under an identical frame
         fadeOut();
+        busy = false;
       });
     };
     (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).then(start, reveal);
-  }
+  };
+  if (H.classList.contains("kal")) opening();
+  // Back from another page: the browser may restore this page as it was, without running it again
+  addEventListener("pageshow", (e) => {
+    if (e.persisted && !still && !busy) { H.classList.add("kal"); opening(); }
+  });
 
   // ---- the easter egg
   if (photos.length < 2) return;

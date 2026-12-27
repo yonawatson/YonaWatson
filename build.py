@@ -399,10 +399,9 @@ def busiest_spot(path):
 
 # Decides, before the first paint, whether the portrait opens as a kaleidoscope: not for reduced motion,
 # and not when you've just come from another page of the site (a reload plays it again).
-KALEIDO_HEAD = ("<script>(()=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
-                "const r=document.referrer,n=performance.getEntriesByType('navigation')[0];"
-                "if(r&&new URL(r).origin===location.origin&&!(n&&n.type==='reload'))return;"
-                "document.documentElement.classList.add('kal')}catch(e){}})()</script>")
+# the portrait's kaleidoscope opening plays on every visit to the home page (not with reduced motion)
+KALEIDO_HEAD = ("<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)"
+                "document.documentElement.classList.add('kal')</script>")
 
 
 # ---------------------------------------------------------------- pages
@@ -664,9 +663,8 @@ class Site:
             return ""
         svg = f.read_text(encoding="utf-8").strip()
         w, h = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
-        svg = svg.replace("<svg ", f'<svg class="squiggle" aria-hidden="true" focusable="false" '
-                                   f'style="--sq-ratio:{w / h:.4f}" ', 1)
-        return svg + "<script>" + (SRC / "squiggle.js").read_text(encoding="utf-8") + "</script>"
+        svg = svg.replace("<svg ", '<svg class="squiggle" aria-hidden="true" focusable="false" ', 1)
+        return f"<style>:root{{--sq-ratio:{w / h:.4f}}}</style>" + svg + "<script>" + (SRC / "squiggle.js").read_text(encoding="utf-8") + "</script>"
 
     def composer(self, writing, notes):
         """/notes/new/: write a piece in the browser, then commit it to GitHub (see src/compose.js).

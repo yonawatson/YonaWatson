@@ -323,18 +323,22 @@ figure.hero img, .inline-photo img, .gallery.two img { border-radius: 12px; }
 .add-note a { color: #555; }
 
 /* --- the hand-drawn squiggle on the right of the home page, drawn as you scroll --- */
-.squiggle { display: none; }
-@media (min-width: 1000px) {
-  .squiggle {
-    display: block; position: fixed; top: 9vh; height: 84vh; width: auto; aspect-ratio: var(--sq-ratio);
-    right: max(1.25rem, calc((100vw - 760px) / 4 - 42vh * var(--sq-ratio)));
-    pointer-events: none; overflow: visible;
-  }
-  .squiggle path {
-    fill: none; stroke: #111; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85;
-  }
-  .squiggle:not(.ready) path { opacity: 0; }
-  @media (prefers-reduced-motion: reduce) { .squiggle:not(.ready) path { opacity: .85; } }
+.squiggle {
+  display: block; position: fixed; top: 9vh; height: 84vh; width: auto; aspect-ratio: var(--sq-ratio);
+  right: max(1.25rem, calc((100vw - 760px) / 4 - 42vh * var(--sq-ratio)));
+  pointer-events: none; overflow: visible;
+}
+.squiggle path {
+  fill: none; stroke: #111; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85;
+}
+.squiggle:not(.ready) path { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .squiggle:not(.ready) path { opacity: .85; } }
+/* narrower screens: no margin beside the text, so the squiggle sits at the right edge, a little smaller,
+   and the home page keeps a strip clear for it */
+@media (max-width: 999px) {
+  .squiggle { top: 16vh; height: 72vh; right: .6rem; }
+  .squiggle path { stroke-width: 4.6; }
+  .home { padding-right: calc(72vh * var(--sq-ratio, 0) + 1.1rem); }
 }
 
 /* --- home: the whole site, one section after another --- */
