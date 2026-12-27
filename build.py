@@ -450,6 +450,7 @@ class Site:
             "jsonld": ld_script(jsonld) if jsonld else "",
             "extra_head": extra_head,
             "css_version": self.css_version,
+            "analytics": self.analytics() if listed else "",
         }
         page = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], self.template)
         dest = self.out / path.lstrip("/") / "index.html"
@@ -457,6 +458,15 @@ class Site:
         dest.write_text(page, encoding="utf-8")
         if listed:
             self.pages.append(path)
+
+    def analytics(self):
+        """GoatCounter visitor counting (site.yml: goatcounter). Cookie-free, so no consent banner.
+        Only on the live build: the local preview never counts, and neither does the private composer page."""
+        code = self.cfg.get("goatcounter")
+        if self.drafts or not code:
+            return ""
+        return (f'<script data-goatcounter="https://{esc(str(code))}.goatcounter.com/count" '
+                'async src="//gc.zgo.at/count.js"></script>\n')
 
     def person(self):
         c = self.cfg

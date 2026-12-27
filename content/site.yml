@@ -7,6 +7,10 @@ job_title: Computer Engineering Student
 school: Queen's University
 school_url: https://www.queensu.ca
 
+# Visitor counting with GoatCounter (free, no cookies). This is your site code: the part before
+# .goatcounter.com in your GoatCounter address. Delete the line to stop counting.
+goatcounter: yonawatson
+
 # Where the site's files live on GitHub. The /writing/new/ page saves new pieces here.
 repo: yonawatson/YonaWatson
 branch: main
