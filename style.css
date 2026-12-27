@@ -74,16 +74,6 @@ nav.top a:first-child { margin-right: auto; letter-spacing: .08em; }
   min-height: calc(100svh - 4.5rem - 3.5rem);
   padding-bottom: 1rem;
 }
-.more {
-  margin-top: auto;
-  font-size: .85rem;
-  letter-spacing: .06em;
-  color: #555;
-  text-decoration: none;
-  display: flex; flex-direction: column; align-items: center; gap: .35rem;
-}
-.more::after { content: ""; width: 1px; height: 2.25rem; background: var(--c1, #999); transition: height .3s; }
-.more:hover::after { height: 2.75rem; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .home h1 { font-size: clamp(2.6rem, 8vw, 3.75rem); letter-spacing: .05em; text-align: center; line-height: 1.15; }
@@ -343,14 +333,12 @@ figure.hero img, .inline-photo img, .gallery.two img { border-radius: 12px; }
 
 /* --- home: the whole site, one section after another --- */
 .home-sec { width: 100%; max-width: 760px; margin-top: 1rem; padding-top: 2.5rem; border-top: 1px solid #e5e5e5;
-  scroll-margin-top: 1rem; display: flex; flex-direction: column; }
+  padding-bottom: 3.5rem; scroll-margin-top: 1rem; display: flex; flex-direction: column; }
 .home-sec > h2 { font-size: 1.5rem; text-align: center; margin-bottom: 2.5rem; }
 .home-sec > h2 a { text-decoration: none; }
 .home-sec > h2 a:hover { text-decoration: underline; text-decoration-color: var(--c1, #111); }
 .home-sec > .all { text-align: center; margin-top: 2rem; font-size: .95rem; letter-spacing: .03em; }
-.home-sec > .more { margin: 3rem auto 1.5rem; }
 .home-sec > .writing-list { width: 100%; max-width: 600px; align-self: center; }
-.home-sec > .more.up { flex-direction: column-reverse; }
 .home-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .home-photos figure { margin: 0; }
 .home-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }

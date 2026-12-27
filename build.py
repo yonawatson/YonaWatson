@@ -506,7 +506,7 @@ class Site:
             f'<div class="bio">{md(home["body"])}</div>'
         )
         # The rest of the home page is the whole site in the order of the top bar: each section is a preview
-        # with a link to its full page, and ends with a link down to the next section.
+        # with a link to its full page.
         sections = []
         if projects:  # every project as an overview; Read more opens it in place
             sections.append(("projects", "Projects", "/#projects",
@@ -534,16 +534,10 @@ class Site:
                 pieces += f"<figure>{pic}<figcaption>{cap}</figcaption></figure>"
             sections.append(("art", "Art", "/art/", f'<div class="gallery art-grid">{pieces}</div>',
                              '<a href="/art/">Art, with notes</a>'))
-        if sections:
-            body += f'<a class="more" href="#{sections[0][0]}">{sections[0][1]}</a>'
         body += "</section>"
-        for i, (key, label, href, inner, all_link) in enumerate(sections):
-            nxt = sections[i + 1] if i + 1 < len(sections) else None
+        for key, label, href, inner, all_link in sections:
             body += (f'<section class="home-sec home-{key}" id="{key}"><h2><a href="{href}">{label}</a></h2>{inner}'
-                     + (f'<p class="all">{all_link}</p>' if all_link else "")
-                     + (f'<a class="more" href="#{nxt[0]}">{nxt[1]}</a>' if nxt else
-                        '<a class="more up" href="#top">Back to top</a>')
-                     + "</section>")
+                     + (f'<p class="all">{all_link}</p>' if all_link else "") + "</section>")
         body += ("</main>" + '<script type="application/json" id="portraits">'
                  + json.dumps(self.portraits(p_webp, p_jpg)).replace("</", "<\\/") + "</script>"
                  + "<script>" + (SRC / "kaleido.js").read_text(encoding="utf-8") + "</script>"
