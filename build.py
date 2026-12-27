@@ -535,6 +535,8 @@ class Site:
                 pieces += f"<figure>{pic}<figcaption>{cap}</figcaption></figure>"
             sections.append(("art", "Art", "/art/", f'<div class="gallery art-grid">{pieces}</div>',
                              '<a href="/art/">Art, with notes</a>'))
+        if sections:
+            body += f'<a class="more" href="#{sections[0][0]}">{sections[0][1]}</a>'
         body += "</section>"
         for i, (key, label, href, inner, all_link) in enumerate(sections):
             nxt = sections[i + 1] if i + 1 < len(sections) else None
