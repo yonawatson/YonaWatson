@@ -48,7 +48,7 @@ who finds this page can't post anything. What you type stays in this browser unt
 </form>
 <details class="existing"><summary>Edit something already up</summary><ul id="existing"></ul></details>
 </main>
-<script type="application/json" id="compose-cfg">{"repo": "yonawatson/YonaWatson", "branch": "main", "existing": [{"section": "writing", "title": "Why I Made This", "path": "content/writing/why-i-made-this.md"}]}</script><script>// /notes/new/: turns the form into a markdown file and opens GitHub's editor with it, ready to commit.
+<script type="application/json" id="compose-cfg">{"repo": "yonawatson/YonaWatson", "branch": "main", "existing": [{"section": "writing", "title": "Why I Made This", "path": "content/writing/why-i-made-this.md"}, {"section": "notes", "title": "website beautification", "path": "content/notes/website-beautification.md"}]}</script><script>// /notes/new/: turns the form into a markdown file and opens GitHub's editor with it, ready to commit.
 (() => {
   const cfg = JSON.parse(document.getElementById('compose-cfg').textContent);
   const form = document.getElementById('compose'), status = document.getElementById('status');
