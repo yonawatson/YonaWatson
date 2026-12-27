@@ -321,3 +321,18 @@ figure.hero img, .inline-photo img, .gallery.two img { border-radius: 12px; }
 .compose .existing ul { margin: .75rem 0 0 1.2rem; }
 .add-note { margin-top: 2rem; font-size: .95rem; }
 .add-note a { color: #555; }
+
+/* --- the hand-drawn squiggle on the right of the home page, drawn as you scroll --- */
+.squiggle { display: none; }
+@media (min-width: 1000px) {
+  .squiggle {
+    display: block; position: fixed; top: 9vh; height: 84vh; width: auto; aspect-ratio: var(--sq-ratio);
+    right: max(1.25rem, calc((100vw - 760px) / 4 - 42vh * var(--sq-ratio)));
+    pointer-events: none; overflow: visible;
+  }
+  .squiggle path {
+    fill: none; stroke: #111; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85;
+  }
+  .squiggle:not(.ready) path { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .squiggle:not(.ready) path { opacity: .85; } }
+}

@@ -518,7 +518,8 @@ class Site:
                      + '<p class="all"><a href="/notes/">All notes</a></p></section>')
         body += ("</main>" + '<script type="application/json" id="portraits">'
                  + json.dumps(self.portraits(p_webp, p_jpg)).replace("</", "<\\/") + "</script>"
-                 + "<script>" + (SRC / "kaleido.js").read_text(encoding="utf-8") + "</script>")
+                 + "<script>" + (SRC / "kaleido.js").read_text(encoding="utf-8") + "</script>"
+                 + self.squiggle())
         self.palette = palette
         self.write("/", title=c["title"], description=" ".join(c["description"].split()), body=body,
                    active="home", og_type="profile",
@@ -625,6 +626,18 @@ class Site:
                                "url": self.url + path,
                                **({"datePublished": str(w["date"])} if w.get("date") else {}),
                                "author": {"@type": "Person", "name": c["name"], "url": self.url + "/"}})
+
+    def squiggle(self):
+        """The hand-drawn squiggle (src/squiggle.svg, made by tools/trace_squiggle.py) and the script
+        that draws it as the page scrolls. Nothing if the file isn't there."""
+        f = SRC / "squiggle.svg"
+        if not f.exists():
+            return ""
+        svg = f.read_text(encoding="utf-8").strip()
+        w, h = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
+        svg = svg.replace("<svg ", f'<svg class="squiggle" aria-hidden="true" focusable="false" '
+                                   f'style="--sq-ratio:{w / h:.4f}" ', 1)
+        return svg + "<script>" + (SRC / "squiggle.js").read_text(encoding="utf-8") + "</script>"
 
     def composer(self, writing, notes):
         """/notes/new/: write a piece in the browser, then commit it to GitHub (see src/compose.js).
