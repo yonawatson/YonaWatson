@@ -9,7 +9,7 @@ Needs numpy, scipy and scikit-image (only here, not for the site build).
 3. Walk that line like a pen: start at the top end and, at every crossing, carry straight on. When a
    stretch is finished, go back along ink already drawn to the nearest unfinished part, so the whole
    drawing becomes one continuous stroke that draws in order.
-4. Smooth it and write it out as curves.
+4. Smooth it, add the bottom half again upside down so it continues (MIRROR), and write it out as curves.
 """
 import heapq
 import math
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools" / "squiggle-source.png"
 CUT = int(sys.argv[2]) if len(sys.argv) > 2 else 2050  # the screenshot has Photos' "Explore" button below this
 OUT = ROOT / "src" / "squiggle.svg"
+MIRROR = True  # add the bottom half again, flipped, so the drawing is long enough for the full screen height
 
 
 def ink_mask(path):
@@ -213,6 +214,27 @@ def smooth(pts, sigma=1.4, eps=0.45):
     return rdp(a)
 
 
+def mirror_bottom(strokes):
+    """Make the drawing longer: reflect its bottom half upside down below the lowest point, so the
+    line runs into its own reflection and carries on. The copy is drawn in reverse, so it starts at
+    the join and travels down, away from it."""
+    allp = np.vstack(strokes)
+    top, bottom = allp[:, 0].min(), allp[:, 0].max()
+    mid = (top + bottom) / 2
+    extra = []
+    for s in reversed(strokes):
+        run = []
+        for y, x in s[::-1]:
+            if y >= mid:
+                run.append((2 * bottom - y, x))
+            elif run:
+                extra.append(np.array(run))
+                run = []
+        if run:
+            extra.append(np.array(run))
+    return strokes + [r for r in extra if length(r) > 10]
+
+
 def to_d(strokes, ox, oy):
     """One path element per stroke: SVG restarts dashes at every pen lift, so each stroke is drawn on its own."""
     return "".join(f'<path d="{stroke_d(s, ox, oy)}"/>' for s in strokes)
@@ -239,6 +261,8 @@ def main():
     nodes, edges = graph(pix)
     strokes = [smooth(s) for s in pen_path(nodes, edges)]
     strokes = [s for s in strokes if length(s) > 10]
+    if MIRROR:
+        strokes = mirror_bottom(strokes)
     allp = np.vstack(strokes)
     width = round(mask.sum() / max(len(pix), 1), 1)  # ink area / centre-line length = pen width
     m = width + 2
