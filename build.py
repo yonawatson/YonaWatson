@@ -414,6 +414,9 @@ class Site:
         self.imgs = Images(out)
         self.template = (SRC / "template.html").read_text(encoding="utf-8")
         self.pages = []  # paths for the sitemap
+        # the stylesheet is linked as /style.css?v=<this>, so a changed stylesheet is fetched at once
+        # instead of browsers keeping an old copy for a while (GitHub Pages lets them cache it 10 minutes)
+        self.css_version = hashlib.sha256((SRC / "style.css").read_bytes()).hexdigest()[:10]
 
     def nav(self, active):
         items = [("/", self.cfg["name"], "home"), ("/#projects", "Projects", "projects"),
@@ -446,6 +449,7 @@ class Site:
             "year": str(datetime.datetime.now(datetime.timezone.utc).date().year),
             "jsonld": ld_script(jsonld) if jsonld else "",
             "extra_head": extra_head,
+            "css_version": self.css_version,
         }
         page = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], self.template)
         dest = self.out / path.lstrip("/") / "index.html"
@@ -800,7 +804,7 @@ class Site:
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>Not found | {esc(c["name"])}</title><meta name="robots" content="noindex">'
-            '<link rel="stylesheet" href="/style.css"></head><body>'
+            f'<link rel="stylesheet" href="/style.css?v={self.css_version}"></head><body>'
             f'<nav class="top">{self.nav("")}</nav><main class="page narrow"><h2>Page not found</h2>'
             '<p>That page doesn\'t exist. <a href="/">Go to the homepage</a>.</p></main>'
             f'<footer>{self.footer()}</footer></body></html>\n',
