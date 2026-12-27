@@ -199,6 +199,33 @@ def pen_path(nodes, edges):
     return strokes
 
 
+def drop_retraces(strokes, keep=6):
+    """The pen walk goes back over drawn ink to reach unfinished parts. Drawn on the page that shows as a
+    pause, and reversed (in the mirrored half) as the line jumping and climbing. Cut those stretches out:
+    the line then only ever draws new ink, in order. Short repeats (crossings) stay."""
+    seen, out = set(), []
+    for s in strokes:
+        run, again = [], []
+        for p in s:
+            key = (round(p[0]), round(p[1]))
+            if key in seen:
+                again.append(p)
+                continue
+            if again:
+                if len(again) <= keep:
+                    run += again        # just crossing an earlier line
+                else:
+                    if len(run) > 1:
+                        out.append(run)
+                    run = [again[-1]]   # start again where the new ink begins
+                again = []
+            run.append(p)
+            seen.add(key)
+        if len(run) > 1:
+            out.append(run)
+    return out
+
+
 def smooth(pts, sigma=1.4, eps=0.45):
     a = np.array(pts, float)
     if len(a) > 5:
@@ -259,10 +286,13 @@ def main():
     pix = {tuple(p) for p in np.argwhere(skeletonize(mask))}
     pix = prune(pix)
     nodes, edges = graph(pix)
-    strokes = [smooth(s) for s in pen_path(nodes, edges)]
+    strokes = [smooth(s) for s in drop_retraces(pen_path(nodes, edges))]
     strokes = [s for s in strokes if length(s) > 10]
     if MIRROR:
         strokes = mirror_bottom(strokes)
+    # draw strictly downward: each piece starts at its upper end, pieces in order of where they start
+    strokes = [s if s[0][0] <= s[-1][0] else s[::-1] for s in strokes]
+    strokes.sort(key=lambda s: s[0][0])
     allp = np.vstack(strokes)
     width = round(mask.sum() / max(len(pix), 1), 1)  # ink area / centre-line length = pen width
     m = width + 2
