@@ -444,7 +444,7 @@ class Site:
             "body": body,
             "footer_links": self.footer(active),
             "name": esc(self.cfg["name"]),
-            "year": str(datetime.date.today().year),
+            "year": str(datetime.datetime.now(datetime.timezone.utc).date().year),
             "jsonld": ld_script(jsonld) if jsonld else "",
             "extra_head": extra_head,
         }
@@ -528,7 +528,7 @@ class Site:
                                f'<meta property="profile:last_name" content="{esc(c.get("last_name", ""))}">'),
                    jsonld={"@context": "https://schema.org", "@graph": [
                        {"@type": "ProfilePage", "@id": self.url + "/#page", "url": self.url + "/", "name": c["title"],
-                        "dateModified": datetime.date.today().isoformat(), "mainEntity": {"@id": self.url + "/#person"}},
+                        "dateModified": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "mainEntity": {"@id": self.url + "/#person"}},
                        self.person()]})
 
         # ---- About and Writing: each is a list of pieces, and each piece gets its own page
@@ -781,7 +781,7 @@ class Site:
         pal = self.palette
         css = css.replace("/*PALETTE*/", f":root {{ --c1: {pal[0]}; --c2: {pal[1 % len(pal)]}; --c3: {pal[2 % len(pal)]}; }}")
         (out / "style.css").write_text(css, encoding="utf-8")
-        today = datetime.date.today().isoformat()
+        today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{self.url}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in self.pages)
